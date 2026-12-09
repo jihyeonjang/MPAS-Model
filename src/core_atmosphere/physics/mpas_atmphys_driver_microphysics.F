@@ -26,7 +26,7 @@
  use module_mp_tempo_driver,only: tempo_init, tempo_run, &
       ty_tempo_driver_diags, tempo_aerosol_surface_emissions
  use module_mp_tempo_params,only: tempo_wp => wp, tempo_nwfa_min => nwfa_default
- use module_mp_tempo_utils,only: calc_cloud_number, calc_ice_number
+ use module_mp_tempo_utils,only: calc_cloud_number
 
  implicit none
  private
@@ -503,28 +503,11 @@
        call mpas_timer_stop('mp_kessler')
 
     case ("mp_tempo")
-       call mpas_pool_get_config(configs,'config_do_restart',config_do_restart)
+       call mpas_timer_start('mp_tempo')
 
-!Aerosol-aware TEMPO: cloud water without droplets (nc = 0) gets the fewest, largest drops TEMPO allows and rains
-!out quickly. Give new cloud water a droplet number from TEMPO's calc_cloud_number, taken from nwfa,
-!which is kept at or above nwfa_default as in TEMPO's activation; new cloud ice gets calc_ice_number:
+       ! aerosol-aware TEMPO: give a droplet number to cloud water detrained by convection scheme.
+       ! detrained cloud ice is left to TEMPO:
        if(allocated(nc_p) .and. allocated(nwfa_p)) then
-          !cold start: initial cloud water and cloud ice:
-          if(itimestep == 1 .and. .not. config_do_restart) then
-             do j = jts,jte
-             do k = kts,kte
-             do i = its,ite
-                if(qc_p(i,k,j) > 0._RKIND .and. nc_p(i,k,j) <= 0._RKIND) then
-                   dnc = calc_cloud_number(real(qc_p(i,k,j),tempo_wp),real(nwfa_p(i,k,j)*rho_p(i,k,j),tempo_wp))
-                   nc_p(i,k,j)   = dnc
-                   nwfa_p(i,k,j) = max(tempo_nwfa_min,nwfa_p(i,k,j)-dnc)
-                endif
-                if(qi_p(i,k,j) > 0._RKIND .and. ni_p(i,k,j) <= 0._RKIND) &
-                   ni_p(i,k,j) = calc_ice_number(real(qi_p(i,k,j),tempo_wp),real(th_p(i,k,j)*pi_p(i,k,j),tempo_wp))
-             enddo
-             enddo
-             enddo
-          endif
           !cloud water detrained by convection since the last call (positive rqccuten only):
           call mpas_pool_get_config(configs,'config_convection_scheme',convection_scheme)
           if(trim(convection_scheme) /= 'off') then
@@ -551,8 +534,6 @@
             ims=ims, ime=ime, jms=jms, jme=jme, kms=kms, kme=kme, kts=kts, its=its, ite=ite, jts=jts, jte=jte)
        endif
 
-       call mpas_timer_start('mp_tempo')
-
        call mpas_pool_get_array(sfc_input,'xland',xland)
        do j = jts, jte
        do i = its, ite
@@ -563,6 +544,7 @@
        ! TEMPO takes itimestep = 1 as a cold start and initializes fields.
        ! MPAS also starts a restart run at itimestep = 1, so pass 2 there
        ! to avoid initializing again.
+       call mpas_pool_get_config(configs,'config_do_restart',config_do_restart)
        itimestep_tempo = itimestep
        if(config_do_restart .and. itimestep == 1) itimestep_tempo = 2
 
