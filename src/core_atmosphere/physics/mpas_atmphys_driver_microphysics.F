@@ -424,11 +424,13 @@
 
 !local pointers:
  character(len=StrKIND),pointer:: microp_scheme
+ logical,pointer:: config_do_restart
  logical,pointer:: config_nssl_ccn_on
  integer,dimension(:,:),allocatable:: kdbz1km
 
 !local variables and arrays:
  integer:: istep, i,j,k
+ integer:: itimestep_nssl
  logical :: do_diag_dbz_flag
 
 !CCPP-compliant flags:
@@ -444,6 +446,7 @@
  errflg = 0
 
  call mpas_pool_get_config(configs,'config_microp_scheme',microp_scheme)
+ call mpas_pool_get_config(configs,'config_do_restart',config_do_restart)
  call mpas_pool_get_config(configs,'config_nssl_ccn_on',config_nssl_ccn_on)
 
  do_diag_dbz_flag = .true.
@@ -562,6 +565,11 @@
 
     case ("mp_nssl")
        call mpas_timer_start('mp_nssl')
+       !NSSL-MP takes itimestep = 1 as a cold start and initializes the number concentrations.
+       !MPAS also starts a restart run at itimestep = 1, so pass 2 there to avoid initializing again.
+       itimestep_nssl = itimestep
+       if(config_do_restart .and. itimestep == 1) itimestep_nssl = 2
+
           IF ( do_diag_dbz_flag ) THEN
             allocate( kdbz1km(ims:ime,jms:jme) )
             kdbz1km(:,:) = 1
@@ -587,7 +595,7 @@
                   vhw       = volg_p      , vhl        = volh_p       , dn         = rho_p        , &
                   zrw       = zrw_p       , zhw        = zgw_p        , zhl        = zhw_p        , &
                   pii       = pi_p        , p          = pres_p       , dz         = dz_p         , &
-                  w         = w_p         , dtp        = dt_microp    , itimestep  = itimestep    , &
+                  w         = w_p         , dtp        = dt_microp    , itimestep  = itimestep_nssl,&
                   rainnc    = rainnc_p    , rainncv    = rainncv_p    , snownc     = snownc_p     , &
                   snowncv   = snowncv_p   , grplnc     = graupelnc_p  , grplncv    = graupelncv_p , &
                   hailnc     = hailnc_p   , hailncv    = hailncv_p    ,                             &
