@@ -1756,7 +1756,7 @@
                              packages="nssl_hail_in"/>
 
                         <var name="nccn" array_group="number" units="nb kg^{-1}"
-                             description="Cloud condensation nuclei concentration"
+                             description="Cloud condensation nuclei number concentration"
                              packages="nssl_ccn_in"/>
 
                         <var name="nifa" array_group="number" units="nb kg^{-1}"
@@ -1775,15 +1775,15 @@
                              description="Hail particle volume"
                              packages="nssl_hail_in"/>
 
-                        <var name="zrw" array_group="reflectivity" units="nb kg^{-1}"
+                        <var name="zrw" array_group="reflectivity" units="m^{6} kg^{-1}"
                              description="Rain reflectivity moment"
                              packages="nssl3m_in"/>
 
-                        <var name="zgw" array_group="reflectivity" units="nb kg^{-1}"
+                        <var name="zgw" array_group="reflectivity" units="m^{6} kg^{-1}"
                              description="Graupel reflectivity moment"
                              packages="nssl3m_in"/>
 
-                        <var name="zhw" array_group="reflectivity" units="nb kg^{-1}"
+                        <var name="zhw" array_group="reflectivity" units="m^{6} kg^{-1}"
                              description="Hail reflectivity moment"
                              packages="nssl3m_hail_in"/>
 
@@ -2146,23 +2146,23 @@
                              description="Tendency of rain number concentration multiplied by dry air density divided by d(zeta)/dz"
                              packages="mp_thompson_in;mp_thompson_aers_in;mp_nssl_in"/>
 
-                        <var name="tend_nc" name_in_code="nc" array_group="number" units="nb m^{-3} s^{-1}" 
+                        <var name="tend_nc" name_in_code="nc" array_group="number" units="nb m^{-3} s^{-1}"
                              description="Tendency of cloud droplet number concentration multiplied by dry air density divided by d(zeta)/dz"
                              packages="mp_thompson_aers_in;mp_nssl_in"/>
 
-                        <var name="tend_ns" name_in_code="ns" array_group="number" units="nb m^{-3} s^{-1}" 
+                        <var name="tend_ns" name_in_code="ns" array_group="number" units="nb m^{-3} s^{-1}"
                              description="Tendency of snow number concentration multiplied by dry air density divided by d(zeta)/dz"
                              packages="mp_nssl_in"/>
 
-                        <var name="tend_ng" name_in_code="ng" array_group="number" units="nb m^{-3} s^{-1}" 
+                        <var name="tend_ng" name_in_code="ng" array_group="number" units="nb m^{-3} s^{-1}"
                              description="Tendency of graupel number concentration multiplied by dry air density divided by d(zeta)/dz"
                              packages="mp_nssl_in"/>
 
-                        <var name="tend_nh" name_in_code="nh" array_group="number" units="nb m^{-3} s^{-1}" 
+                        <var name="tend_nh" name_in_code="nh" array_group="number" units="nb m^{-3} s^{-1}"
                              description="Tendency of hail number concentration multiplied by dry air density divided by d(zeta)/dz"
                              packages="nssl_hail_in"/>
 
-                        <var name="tend_nccn" name_in_code="nccn" array_group="number" units="nb m^{-3} s^{-1}" 
+                        <var name="tend_nccn" name_in_code="nccn" array_group="number" units="nb m^{-3} s^{-1}"
                              description="Tendency of CCN number concentration multiplied by dry air density divided by d(zeta)/dz"
                              packages="nssl_ccn_in"/>
 
@@ -2174,24 +2174,24 @@
                              description="Tendency of water-friendly aerosol number concentration multiplied by dry air density divided by d(zeta)/dz"
                              packages="mp_thompson_aers_in"/>
 
-                        <var name="tend_volg" name_in_code="volg" array_group="volume" units="m^{3} s^{-1}" 
+                        <var name="tend_volg" name_in_code="volg" array_group="volume" units="m^{3} m^{-3} s^{-1}"
                              description="Tendency of graupel volume multiplied by dry air density divided by d(zeta)/dz"
                              packages="mp_nssl_in"/>
 
-                        <var name="tend_volh" name_in_code="volh" array_group="volume" units="m^{3} s^{-1}" 
+                        <var name="tend_volh" name_in_code="volh" array_group="volume" units="m^{3} m^{-3} s^{-1}"
                              description="Tendency of hail volume multiplied by dry air density divided by d(zeta)/dz"
                              packages="nssl_hail_in"/>
 
-                        <var name="tend_zrw" name_in_code="zrw" array_group="reflectivity" units="m^6 m^{-3} s^{-1}" 
-                             description="Tendency of rain reflectivity multiplied by dry air density divided by d(zeta)/dz"
+                        <var name="tend_zrw" name_in_code="zrw" array_group="reflectivity" units="m^{6} m^{-3} s^{-1}"
+                             description="Tendency of rain reflectivity moment multiplied by dry air density divided by d(zeta)/dz"
                              packages="nssl3m_in"/>
 
-                        <var name="tend_zgw" name_in_code="zgw" array_group="reflectivity" units="m^6 m^{-3} s^{-1}" 
-                             description="Tendency of graupel reflectivity multiplied by dry air density divided by d(zeta)/dz"
+                        <var name="tend_zgw" name_in_code="zgw" array_group="reflectivity" units="m^{6} m^{-3} s^{-1}"
+                             description="Tendency of graupel reflectivity moment multiplied by dry air density divided by d(zeta)/dz"
                              packages="nssl3m_in"/>
 
-                        <var name="tend_zhw" name_in_code="zhw" array_group="reflectivity" units="m^6 m^{-3} s^{-1}" 
-                             description="Tendency of hail reflectivity multiplied by dry air density divided by d(zeta)/dz"
+                        <var name="tend_zhw" name_in_code="zhw" array_group="reflectivity" units="m^{6} m^{-3} s^{-1}"
+                             description="Tendency of hail reflectivity moment multiplied by dry air density divided by d(zeta)/dz"
                              packages="nssl3m_hail_in"/>
 
                         <var name="tend_tke" name_in_code="tke" array_group="turbulence" units="kg m^{-3} m^2 s^{-2} s^{-1}" 
@@ -2293,13 +2293,13 @@
                              description="Lateral boundary tendency of hail particle volume"/>
 
                         <var name="lbc_zrw" name_in_code="zrw" array_group="reflectivity" packages="nssl3m_in" units="m^6 m^{-3} s^{-1}"
-                             description="Lateral boundary tendency of rain reflectivity"/>
+                             description="Lateral boundary tendency of rain reflectivity moment"/>
 
                         <var name="lbc_zgw" name_in_code="zgw" array_group="reflectivity" packages="nssl3m_in" units="m^6 m^{-3} s^{-1}"
-                             description="Lateral boundary tendency of graupel reflectivity"/>
+                             description="Lateral boundary tendency of graupel reflectivity moment"/>
 
                         <var name="lbc_zhw" name_in_code="zhw" array_group="reflectivity" packages="nssl3m_hail_in" units="m^6 m^{-3} s^{-1}"
-                             description="Lateral boundary tendency of hail reflectivity"/>
+                             description="Lateral boundary tendency of hail reflectivity moment"/>
 
                         <var name="lbc_tke" name_in_code="tke" array_group="turbulence"
                              units="m^2 s^{-3}"
