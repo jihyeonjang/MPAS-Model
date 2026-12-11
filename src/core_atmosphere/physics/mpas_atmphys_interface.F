@@ -640,6 +640,7 @@ end subroutine pre_microphysics
  real(kind=RKIND),dimension(:,:),pointer  :: re_cloud,re_ice,re_snow
  real(kind=RKIND),dimension(:,:),pointer  :: rthmpten,rqvmpten,rqcmpten,rqrmpten,rqimpten,rqsmpten,rqgmpten
  real(kind=RKIND),dimension(:,:),pointer  :: rncmpten,rnimpten,rnrmpten,rnifampten,rnwfampten
+ real(kind=RKIND),dimension(:,:),pointer  :: rqccuten,rqicuten,rqrcuten,rqscuten
  real(kind=RKIND),dimension(:,:,:),pointer:: scalars
 
 !local variables:
@@ -846,7 +847,26 @@ end subroutine pre_microphysics
                enddo
                enddo
              ENDIF
-             
+
+             !convective tendencies (zero if the convection scheme does not give them):
+             call mpas_pool_get_array(tend_physics,'rqccuten',rqccuten)
+             call mpas_pool_get_array(tend_physics,'rqicuten',rqicuten)
+             call mpas_pool_get_array(tend_physics,'rqrcuten',rqrcuten)
+             call mpas_pool_get_array(tend_physics,'rqscuten',rqscuten)
+             do j = jts, jte
+             do k = kts, kte
+             do i = its, ite
+                qccuten_p(i,k,j) = 0._RKIND
+                qicuten_p(i,k,j) = 0._RKIND
+                qrcuten_p(i,k,j) = 0._RKIND
+                qscuten_p(i,k,j) = 0._RKIND
+                if(associated(rqccuten)) qccuten_p(i,k,j) = rqccuten(k,i)
+                if(associated(rqicuten)) qicuten_p(i,k,j) = rqicuten(k,i)
+                if(associated(rqrcuten)) qrcuten_p(i,k,j) = rqrcuten(k,i)
+                if(associated(rqscuten)) qscuten_p(i,k,j) = rqscuten(k,i)
+             enddo
+             enddo
+             enddo
 
         case default
        end select mp2_select

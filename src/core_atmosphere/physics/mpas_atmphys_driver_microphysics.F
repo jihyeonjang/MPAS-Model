@@ -197,6 +197,12 @@
           if(.not.allocated(hailnc_p) ) allocate(hailnc_p(ims:ime,jms:jme) )
           if(.not.allocated(hailncv_p)) allocate(hailncv_p(ims:ime,jms:jme))
 
+          !convective tendencies of cloud water, cloud ice, rain, and snow:
+          if(.not.allocated(qccuten_p)) allocate(qccuten_p(ims:ime,kms:kme,jms:jme))
+          if(.not.allocated(qicuten_p)) allocate(qicuten_p(ims:ime,kms:kme,jms:jme))
+          if(.not.allocated(qrcuten_p)) allocate(qrcuten_p(ims:ime,kms:kme,jms:jme))
+          if(.not.allocated(qscuten_p)) allocate(qscuten_p(ims:ime,kms:kme,jms:jme))
+
        case default
     end select microp2_select
 
@@ -303,6 +309,11 @@
 
           if(allocated(hailnc_p)  ) deallocate(hailnc_p  )
           if(allocated(hailncv_p) ) deallocate(hailncv_p )
+
+          if(allocated(qccuten_p) ) deallocate(qccuten_p )
+          if(allocated(qicuten_p) ) deallocate(qicuten_p )
+          if(allocated(qrcuten_p) ) deallocate(qrcuten_p )
+          if(allocated(qscuten_p) ) deallocate(qscuten_p )
 
        case default
     end select microp2_select
@@ -424,6 +435,7 @@
 
 !local pointers:
  character(len=StrKIND),pointer:: microp_scheme
+ character(len=StrKIND),pointer:: convection_scheme
  logical,pointer:: config_do_restart
  logical,pointer:: config_nssl_ccn_on
  integer,dimension(:,:),allocatable:: kdbz1km
@@ -431,6 +443,7 @@
 !local variables and arrays:
  integer:: istep, i,j,k
  integer:: itimestep_nssl
+ integer:: cu_used
  logical :: do_diag_dbz_flag
 
 !CCPP-compliant flags:
@@ -446,6 +459,7 @@
  errflg = 0
 
  call mpas_pool_get_config(configs,'config_microp_scheme',microp_scheme)
+ call mpas_pool_get_config(configs,'config_convection_scheme',convection_scheme)
  call mpas_pool_get_config(configs,'config_do_restart',config_do_restart)
  call mpas_pool_get_config(configs,'config_nssl_ccn_on',config_nssl_ccn_on)
 
@@ -570,6 +584,11 @@
        itimestep_nssl = itimestep
        if(config_do_restart .and. itimestep == 1) itimestep_nssl = 2
 
+       !convection adds condensate without number concentrations. With cu_used = 1, NSSL-MP gives it
+       !numbers from the convective tendencies:
+       cu_used = 0
+       if(trim(convection_scheme) /= 'off') cu_used = 1
+
           IF ( do_diag_dbz_flag ) THEN
             allocate( kdbz1km(ims:ime,jms:jme) )
             kdbz1km(:,:) = 1
@@ -606,6 +625,8 @@
                   ntmul      = n_microp   , ntcnt      = 1            , lastloop   = .true.       , &
                   refl_diagnostic = refl10cm_1km_p, diag_dbz = do_diag_dbz_flag, kdbz1km=kdbz1km  , &
                   f_cn       =  config_nssl_ccn_on, &
+                  cu_used    = cu_used    , qccuten    = qccuten_p    , qicuten    = qicuten_p    , &
+                  qrcuten    = qrcuten_p  , qscuten    = qscuten_p    ,                             &
                   ids = ids , ide = ide , jds = jds , jde = jde , kds = kds , kde = kde           , &
                   ims = ims , ime = ime , jms = jms , jme = jme , kms = kms , kme = kme           , &
                   its = its , ite = ite , jts = jts , jte = jte , kts = kts , kte = kte           , &

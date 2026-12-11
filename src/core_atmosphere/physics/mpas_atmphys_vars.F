@@ -220,6 +220,13 @@
     zgw_p,            &!graupel reflectivity                                                [m6/kg]
     zhw_p              !hail reflectivity                                                   [m6/kg]
 
+!... convective tendencies passed to the NSSL microphysics:
+ real(kind=RKIND),dimension(:,:,:),allocatable:: &
+    qccuten_p,        &!cloud water tendency due to convection                            [kg/kg/s]
+    qicuten_p,        &!cloud ice tendency due to convection                              [kg/kg/s]
+    qrcuten_p,        &!rain tendency due to convection                                   [kg/kg/s]
+    qscuten_p          !snow tendency due to convection                                   [kg/kg/s]
+
 !... arrays located at w (vertical velocity) points, or at interface between layers:
  real(kind=RKIND),dimension(:,:,:),allocatable:: &
     w_p,              &!vertical velocity                                                     [m/s]
